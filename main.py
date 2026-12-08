@@ -14,14 +14,16 @@ def parse_args():
     parser.add_argument("--resume", action="store_true", help="continue an interrupted run from runs/NAME/weights/last.pt")
     parser.add_argument("--archive", default="RDD2022_released_through_CRDDC2022.zip",
                         help="path to RDD2022 zip (used only if rdd_full does not exist yet)")
-    parser.add_argument("--batch", type=int, default=8)
+    parser.add_argument("--fraction", type=float, default=1.0, help="part of training data to use")
+    parser.add_argument("--epochs", type=int, default=35, help="set number of epochs")
+    parser.add_argument("--batch", type=int, default=8, help="set batch size")
+    parser.add_argument("--workers", type=int, default=0, help="set number of workers")
     parser.add_argument("--no-amp", action="store_true", help="disable mixed precision (GTX 16xx)")
     return parser.parse_args()
 
 # Consts
 
 ROOT = Path(__file__).parent
-EPOCHS = 35
 FRACTION = 1    # part of training data to use
 
    # model
@@ -35,22 +37,19 @@ def train(args):
     if args.model is None:
         raise SystemExit("Enter model file name")
 
-    MODEL_PATH = ROOT / args.model
-    model = YOLO(str(MODEL_PATH))
-    DEVICE = args.device
-    NAME = args.name
+    model = YOLO(str(ROOT / args.model))
 
     model.train(
         data=str(ROOT / "rdd_full/data.yaml"),   # data path
-        epochs=EPOCHS,
-        fraction=FRACTION,
+        epochs=args.epochs,
+        fraction=args.fraction,
         imgsz=640,          # image size
         batch=args.batch,            # pictures per iteration
-        workers=2,
+        workers=args.workers,
         amp=not args.no_amp,
-        device=DEVICE,       # calculate on exact graphics card
+        device=args.device,       # calculate on exact graphics card
         project=str(ROOT / "runs"),               # save path
-        name=NAME,                     # name of save
+        name=args.name,                     # name of save
     )
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 import argparse
 from pathlib import Path
 from ultralytics import YOLO
+import prep
 
 # Definitions
 
@@ -38,4 +39,6 @@ def train(args):
     )
 
 if __name__ == "__main__":
+    if not (ROOT / "rdd_full").exists():
+        prep.collect()
     train(parse_args())

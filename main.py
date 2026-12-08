@@ -2,12 +2,17 @@ import argparse
 from pathlib import Path
 from ultralytics import YOLO
 import prep
+import shlex
 
 # Definitions
 
+class FileParser(argparse.ArgumentParser):
+    def convert_arg_line_to_args(self, line):
+        return shlex.split(line, comments=True)
+
 def parse_args():
     """Parse command line arguments."""
-    parser = argparse.ArgumentParser()
+    parser = FileParser(fromfile_prefix_chars="@")
     parser.add_argument("--device", "-d", type=str, default="", help="device to calculate on, \"mps\" for Mac, \"0\" for NVIDIA ")
     parser.add_argument("--name", "-n", type=str, default="rdd_training", help="save name")
     parser.add_argument("--model", "-m", type=str, default=None, help="model file name")

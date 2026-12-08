@@ -1,0 +1,1 @@
+--device "0" --model "yolo26s.pt" --fraction 1.0 --epochs 35 --batch 4 --workers 0 --no-amp

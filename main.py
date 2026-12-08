@@ -8,16 +8,16 @@ import prep
 def parse_args():
     """Parse command line arguments."""
     parser = argparse.ArgumentParser()
-    parser.add_argument("--device", type=str, default="", help="device to calculate on, \"mps\" for Mac, \"0\" for NVIDIA ")
-    parser.add_argument("--name", type=str, default="rdd_training", help="save name")
-    parser.add_argument("--model", type=str, default=None, help="model file name")
+    parser.add_argument("--device", "-d", type=str, default="", help="device to calculate on, \"mps\" for Mac, \"0\" for NVIDIA ")
+    parser.add_argument("--name", "-n", type=str, default="rdd_training", help="save name")
+    parser.add_argument("--model", "-m", type=str, default=None, help="model file name")
     parser.add_argument("--resume", action="store_true", help="continue an interrupted run from runs/NAME/weights/last.pt")
     parser.add_argument("--archive", default="RDD2022_released_through_CRDDC2022.zip",
                         help="path to RDD2022 zip (used only if rdd_full does not exist yet)")
-    parser.add_argument("--fraction", type=float, default=1.0, help="part of training data to use")
-    parser.add_argument("--epochs", type=int, default=35, help="set number of epochs")
-    parser.add_argument("--batch", type=int, default=8, help="set batch size")
-    parser.add_argument("--workers", type=int, default=0, help="set number of workers")
+    parser.add_argument("--fraction", "-f",type=float, default=1.0, help="part of training data to use")
+    parser.add_argument("--epochs", "-e", type=int, default=35, help="set number of epochs")
+    parser.add_argument("--batch", "-b", type=int, default=8, help="set batch size")
+    parser.add_argument("--workers", "-w", type=int, default=0, help="set number of workers")
     parser.add_argument("--no-amp", action="store_true", help="disable mixed precision (GTX 16xx)")
     return parser.parse_args()
 

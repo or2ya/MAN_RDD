@@ -9,8 +9,8 @@ from pathlib import Path
 
 # Settings
 
-ARCHIVE = Path(sys.argv[1] if len(sys.argv) > 1 else "RDD2022_released_through_CRDDC2022.zip")
-OUT = Path("rdd_full")                       # Dataset path
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "rdd_full"
 CLASSES = ["D00", "D10", "D20", "D40"]       # Defects
 VAL_SHARE = 0.2                              # Validation to train ratio
 random.seed(42)                              # Generator seed (for identical results)
@@ -115,15 +115,16 @@ def process_country(country, root, want_test):
             shutil.move(str(p), OUT / "test_images" / f"{country}_{p.name}")
         imgs["test"] += len(test_files)
 
-def collect():
+def collect(archive):
+    archive = Path(archive)
     want_test = input("Combine test pictures? (y/n): ").strip().lower() == "y"
 
     if OUT.exists():
         sys.exit(f"Directory {OUT} exists. Delete or change OUT.")
-    if not ARCHIVE.exists():
-        sys.exit(f"Archive not found: {ARCHIVE}")
+    if not archive.exists():
+        sys.exit(f"Archive not found: {archive}")
 
-    names = list_names(ARCHIVE)
+    names = list_names(archive)
     country_zips = sorted(n for n in names if n.lower().endswith(".zip"))
     if not country_zips:
         print("No zip files found inside the archive.")
@@ -135,7 +136,7 @@ def collect():
         country = Path(z).stem
         print(f"Working on {country}...")
         tmp.mkdir(parents=True, exist_ok=True)
-        extract_member(ARCHIVE, z, tmp)            # Extract country's zip
+        extract_member(archive, z, tmp)            # Extract country's zip
         inner = tmp / z
         cdir = tmp / "unpacked"
         cdir.mkdir()
@@ -161,4 +162,4 @@ def collect():
 
 
 if __name__ == "__main__":
-    collect()
+    collect(sys.argv[1] if len(sys.argv) > 1 else "RDD2022_released_through_CRDDC2022.zip")

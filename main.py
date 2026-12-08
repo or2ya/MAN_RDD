@@ -12,6 +12,10 @@ def parse_args():
     parser.add_argument("--name", type=str, default="rdd_training", help="save name")
     parser.add_argument("--model", type=str, default=None, help="model file name")
     parser.add_argument("--resume", action="store_true", help="continue an interrupted run from runs/NAME/weights/last.pt")
+    parser.add_argument("--archive", default="RDD2022_released_through_CRDDC2022.zip",
+                        help="path to RDD2022 zip (used only if rdd_full does not exist yet)")
+    parser.add_argument("--batch", type=int, default=8)
+    parser.add_argument("--no-amp", action="store_true", help="disable mixed precision (GTX 16xx)")
     return parser.parse_args()
 
 # Consts
@@ -30,7 +34,7 @@ def train(args):
         return
     if args.model is None:
         raise SystemExit("Enter model file name")
-    
+
     MODEL_PATH = ROOT / args.model
     model = YOLO(str(MODEL_PATH))
     DEVICE = args.device
@@ -41,14 +45,16 @@ def train(args):
         epochs=EPOCHS,
         fraction=FRACTION,
         imgsz=640,          # image size
-        batch=8,            # pictures per iteration
+        batch=args.batch,            # pictures per iteration
         workers=2,
+        amp=not args.no_amp,
         device=DEVICE,       # calculate on exact graphics card
         project=str(ROOT / "runs"),               # save path
         name=NAME,                     # name of save
     )
 
 if __name__ == "__main__":
-    if not (ROOT / "rdd_full").exists():
-        prep.collect()
-    train(parse_args())
+    args = parse_args()
+    if not (ROOT / "rdd_full" / "data.yaml").exists():
+        prep.collect(args.archive)
+    train(args)

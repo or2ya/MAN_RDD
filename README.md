@@ -12,5 +12,5 @@ Models tested and available at:
 Script for first run:
 
 - CUDA (NVIDIA), for Windows (example for yolo26m):  
-`pip uninstall torch` (If Torch installed)  
-`pip install torch --index-url https://download.pytorch.org/whl/cu130 --no-cache-dir && python @config/y26m.txt`
+ 1. Run cuda_prep.bat
+2. Run main.py @config/y26m.txt

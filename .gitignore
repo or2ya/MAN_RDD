@@ -3,8 +3,10 @@
 __pycache__/
 runs/
 rdd_full/
+src/
 *.zip
 *.pt
 cookie.txt
 ua.txt
 .DS_Store
+training/rdd_full.zip
